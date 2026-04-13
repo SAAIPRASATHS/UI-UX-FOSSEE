@@ -1,14 +1,17 @@
-/* ===== Propose Workshop Page — FOSSEE Modern ===== */
+/* ============================================
+   Propose Workshop — FOSSEE Modern v2
+   ============================================ */
+
 .propose {
-  padding-bottom: var(--space-12);
+  padding-bottom: var(--space-20);
 }
 
 .propose-container {
-  max-width: 900px;
+  max-width: 800px;
 }
 
 .propose-header {
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-10);
 }
 
 .propose-title {
@@ -16,258 +19,69 @@
   font-weight: 900;
   color: var(--color-text-heading);
   letter-spacing: -0.03em;
-  margin-bottom: var(--space-3);
-  transition: color var(--transition-theme);
+  margin-bottom: var(--space-4);
 }
 
 .propose-subtitle {
   font-size: var(--font-base);
   color: var(--color-text-muted);
   line-height: var(--leading-relaxed);
-  transition: color var(--transition-theme);
 }
 
 /* Form */
 .propose-form {
+  background: var(--color-bg-white);
+  padding: var(--space-10);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-8);
 }
 
-.propose-form-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-6);
-}
-
-@media (min-width: 768px) {
-  .propose-form-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-8);
-  }
-}
-
-.propose-form-col {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
+[data-theme="dark"] .propose-form {
+  background: var(--color-bg-card);
 }
 
 .propose-field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-}
-
-.propose-field--grow {
-  flex: 1;
+  gap: var(--space-3);
 }
 
 .propose-label {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--color-text-heading);
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: var(--font-sm);
-  font-weight: 700;
-  color: var(--color-text);
-  transition: color var(--transition-theme);
-}
-
-.propose-label svg {
-  color: var(--color-primary);
 }
 
 .propose-input {
-  background: var(--color-bg-input);
-  border: 1px solid var(--color-border);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  padding: var(--space-4);
-  font-size: var(--font-sm);
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--font-base);
   color: var(--color-text);
-  transition:
-    all var(--transition-base),
-    background-color var(--transition-theme),
-    border-color var(--transition-theme),
-    color var(--transition-theme);
   outline: none;
-  -webkit-appearance: none;
-  appearance: none;
+  transition: all var(--transition-base);
 }
 
 .propose-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-glow);
-}
-
-.propose-input::placeholder {
-  color: var(--color-text-subtle);
+  background: var(--color-bg-white);
+  box-shadow: 0 0 0 4px var(--color-primary-glow);
 }
 
 .propose-textarea {
-  min-height: 160px;
-  resize: none;
-  height: 100%;
+  min-height: 180px;
+  resize: vertical;
 }
 
-/* T&C */
-.propose-tnc {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
-  padding: var(--space-5);
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-glass);
-  border: 1px solid var(--color-border);
-  transition:
-    background-color var(--transition-theme),
-    border-color var(--transition-theme);
-}
-
-.propose-checkbox {
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-  accent-color: var(--color-primary);
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
-.propose-tnc-text {
-  font-size: var(--font-sm);
-  color: var(--color-text-muted);
-  line-height: var(--leading-relaxed);
-  cursor: pointer;
-  transition: color var(--transition-theme);
-}
-
-.propose-tnc-link {
-  color: var(--color-primary);
-  font-weight: 700;
-}
-
-/* Submit */
 .propose-submit {
   width: 100%;
-  padding: 18px;
-  font-size: var(--font-base);
-  font-weight: 700;
-  border-radius: var(--radius-md);
-  background: var(--color-gradient-primary);
-  color: white;
-  border: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  box-shadow: 0 4px 14px var(--color-primary-glow);
-  transition: all var(--transition-base);
-}
-
-.propose-submit:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-glow), var(--shadow-md);
-}
-
-.propose-submit:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.propose-spinner {
-  width: 22px;
-  height: 22px;
-  border: 3px solid rgba(255, 255, 255, 0.3);
-  border-top-color: white;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* Notice */
-.propose-notice {
-  margin-top: var(--space-8);
-  padding: var(--space-5);
-  background: rgba(245, 158, 11, 0.06);
-  border-left: 4px solid var(--color-warning);
-  border-radius: var(--radius-md);
-  transition: background-color var(--transition-theme);
-}
-
-[data-theme="dark"] .propose-notice {
-  background: rgba(245, 158, 11, 0.08);
-}
-
-.propose-notice-header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--font-sm);
-  font-weight: 700;
-  color: var(--color-warning);
-  margin-bottom: var(--space-2);
-}
-
-.propose-notice-text {
-  font-size: var(--font-sm);
-  color: var(--color-text-muted);
-  line-height: var(--leading-relaxed);
-  transition: color var(--transition-theme);
-}
-
-/* Success */
-.propose-success {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: var(--space-5);
-  padding: var(--space-16) var(--space-6);
-  min-height: 60vh;
-}
-
-.propose-success-icon {
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  background: rgba(16, 185, 129, 0.1);
-  color: var(--color-success);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-[data-theme="dark"] .propose-success-icon {
-  background: rgba(16, 185, 129, 0.15);
-}
-
-.propose-success-title {
-  font-size: var(--font-3xl);
-  font-weight: 900;
-  color: var(--color-text-heading);
-  transition: color var(--transition-theme);
-}
-
-.propose-success-text {
-  font-size: var(--font-base);
-  color: var(--color-text-muted);
-  max-width: 420px;
-  line-height: var(--leading-relaxed);
-  transition: color var(--transition-theme);
-}
-
-.propose-success-redirect {
-  font-size: var(--font-sm);
-  font-weight: 700;
-  color: var(--color-primary);
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+  margin-top: var(--space-4);
 }
