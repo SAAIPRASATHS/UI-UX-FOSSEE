@@ -1,61 +1,29 @@
 /* ============================================
-   Dashboard — FOSSEE Modern
+   Dashboard — FOSSEE Modern v2
    ============================================ */
 
 .dashboard {
-  padding-bottom: 100px;
+  min-height: 100vh;
+  position: relative;
 }
 
-/* ---- Section spacing ---- */
-.section {
-  padding: var(--space-16) 0;
-}
-
-@media (min-width: 1024px) {
-  .section {
-    padding: var(--space-20) 0;
-  }
-}
-
-.section--bg-alt {
-  background: var(--color-bg-glass);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition:
-    background-color var(--transition-theme),
-    border-color var(--transition-theme);
-}
-
+/* Sections */
 .section-header {
-  margin-bottom: 48px;
-}
-
-.section-title {
-  margin-bottom: var(--space-3);
-}
-
-@media (min-width: 1024px) {
-  .section-title {
-    font-size: var(--font-3xl);
-  }
+  margin-bottom: var(--space-10);
 }
 
 .section-desc {
-  font-size: var(--font-base);
-  color: var(--color-text-muted);
   max-width: 600px;
-  margin-bottom: var(--space-8);
-  line-height: var(--leading-relaxed);
-  transition: color var(--transition-theme);
+  color: var(--color-text-muted);
+  font-size: var(--font-base);
+  margin-top: var(--space-2);
 }
 
-/* ---- Stats Grid ---- */
+/* Grids */
 .stats-grid {
   display: grid;
-  gap: 24px;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(1, 1fr);
+  gap: var(--space-6);
 }
 
 @media (min-width: 640px) {
@@ -64,17 +32,16 @@
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .stats-grid {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
-/* ---- Workshop Grid ---- */
 .workshops-grid {
   display: grid;
-  gap: 28px;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(1, 1fr);
+  gap: var(--space-8);
 }
 
 @media (min-width: 768px) {
@@ -89,36 +56,34 @@
   }
 }
 
-/* ---- Count Badge ---- */
+/* Badges */
 .count-badge {
-  padding: 8px 20px;
-  border-radius: var(--radius-full);
-  background: var(--color-bg-elevated);
+  padding: 8px 16px;
+  background: var(--color-bg-white);
   border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
   font-size: var(--font-sm);
   font-weight: 700;
-  color: var(--color-primary);
+  border-radius: var(--radius-full);
   box-shadow: var(--shadow-xs);
 }
 
-/* ---- Mobile Sticky Action Bar ---- */
+/* Mobile ActionBar */
 .mobile-action-bar {
+  display: flex;
   position: fixed;
   bottom: 0;
   left: 0;
-  right: 0;
-  height: 80px;
+  width: 100%;
   background: var(--color-bg-glass-heavy);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: var(--space-4) 0;
   border-top: 1px solid var(--color-border);
-  z-index: 1001;
-  display: flex;
-  align-items: center;
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .mobile-action-bar {
     display: none;
   }
@@ -128,54 +93,4 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-}
-
-.mobile-action-bar__info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.mobile-action-bar__label {
-  font-size: var(--font-xs);
-  color: var(--color-text-muted);
-  font-weight: 500;
-  transition: color var(--transition-theme);
-}
-
-.mobile-action-bar__value {
-  font-size: var(--font-sm);
-  font-weight: 700;
-  color: var(--color-primary);
-}
-
-/* ---- Empty / Error States ---- */
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: var(--space-5);
-  padding: var(--space-16) var(--space-6);
-}
-
-.empty-state__icon {
-  font-size: 3rem;
-}
-
-.empty-state__title {
-  font-size: var(--font-2xl);
-  font-weight: 800;
-  color: var(--color-text-heading);
-  transition: color var(--transition-theme);
-}
-
-.empty-state__desc {
-  font-size: var(--font-base);
-  color: var(--color-text-muted);
-  max-width: 400px;
-  line-height: var(--leading-relaxed);
-  transition: color var(--transition-theme);
 }
