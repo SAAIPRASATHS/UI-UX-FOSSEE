@@ -1,0 +1,107 @@
+/* ============================================
+   App Layout — FOSSEE Modern
+   ============================================ */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-body);
+  color: var(--color-text);
+  transition:
+    background-color var(--transition-theme),
+    color var(--transition-theme);
+}
+
+.app-main {
+  flex: 1;
+}
+
+/* ---- Footer ---- */
+.app-footer {
+  margin-top: var(--space-12);
+  padding: var(--space-10) 0;
+  border-top: 1px solid var(--color-border);
+  transition: border-color var(--transition-theme);
+}
+
+.app-footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .app-footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+.app-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.app-footer-logo {
+  font-size: var(--font-lg);
+  font-weight: 800;
+  color: var(--color-text-heading);
+  transition: color var(--transition-theme);
+}
+
+.app-footer-logo-accent {
+  color: var(--color-primary);
+}
+
+.app-footer-tagline {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  transition: color var(--transition-theme);
+}
+
+.app-footer-links {
+  display: flex;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.app-footer-link {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  transition:
+    color var(--transition-base),
+    color var(--transition-theme);
+}
+
+.app-footer-link:hover {
+  color: var(--color-primary);
+}
+
+.app-footer-copy {
+  font-size: var(--font-xs);
+  color: var(--color-text-subtle);
+  transition: color var(--transition-theme);
+}
+
+/* ---- Fade-in animation ---- */
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
